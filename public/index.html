@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>勤怠管理システム</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>勤怠管理システム</h1>
+        <p>Webブラウザから出勤・退勤を打刻し、勤怠履歴と月次サマリーを確認できます。</p>
+      </header>
+
+      <section class="panel flex-grid">
+        <div class="field">
+          <label for="employeeSelect">従業員を選択</label>
+          <select id="employeeSelect"></select>
+        </div>
+        <div class="field">
+          <label for="monthInput">集計対象月</label>
+          <input id="monthInput" type="month" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="buttons">
+          <button id="clockInBtn" class="actionBtn">出勤</button>
+          <button id="clockOutBtn" class="actionBtn">退勤</button>
+        </div>
+      </section>
+
+      <section class="panel summary-panel">
+        <h2>勤怠サマリー</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <p class="summary-label">今月の出勤回数</p>
+            <p id="inCount" class="summary-value">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">今月の退勤回数</p>
+            <p id="outCount" class="summary-value">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">今月の初回出勤</p>
+            <p id="firstIn" class="summary-value">-</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">今月の最終退勤</p>
+            <p id="lastOut" class="summary-value">-</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>本日の勤怠</h2>
+        <div id="status" class="status">従業員を選択してください</div>
+        <table id="recordsTable">
+          <thead>
+            <tr>
+              <th>種類</th>
+              <th>日時</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
